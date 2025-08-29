@@ -20,7 +20,7 @@ A classic water pouring puzzle where you have three containers with capacities 8
 - Available actions: pour between any two containers
 
 
-### 3. Sensors
+### 4. Sensors
 - Monitor the current water level in each container
 - Track how full each container is
 
