@@ -1,3 +1,32 @@
+## How to Run
+
+### Option 1: Default Settings
+```bash
+python3 run.py
+```
+Runs both BFS and IDS algorithms with default puzzle configuration.
+
+### Option 2: BFS Only
+```bash
+arguments: python run.py <algorithm> <initial_state> <goal_state> <container_storage>
+python3 run.py bfs "800" "440" "853"
+```
+Runs only the BFS algorithm with custom parameters.
+
+### Option 3: IDS Only
+```bash
+arguments: python run.py <algorithm> <initial_state> <goal_state> <container_storage>
+python3 run.py ids "800" "440" "853"
+```
+Runs only the IDS algorithm with custom parameters.
+
+### Option 4: Both Algorithms with Custom Parameters
+```bash
+arguments: python run.py <algorithm> <initial_state> <goal_state> <container_storage>
+python3 run.py both "800" "440" "853"
+```
+Runs both BFS and IDS algorithms with custom parameters.
+
 # Water Pouring Puzzle
 
 ## Problem Description
@@ -54,3 +83,12 @@ A classic water pouring puzzle where you have three containers with capacities 8
 - **Objective**: Minimize the total number of steps to reach the goal
 
 
+
+
+Analysis
+On both instances, **BFS** and **IDS** found optimal solutions with the same **solution cost** and **depth**, as expected for unit-cost domains.  
+However, **BFS** was significantly more **efficient** here:
+- For `[8,0,0] → [4,4,0]`, BFS expanded **15** nodes vs IDS **78** due to IDS re-exploring nodes at each depth limit.
+- BFS also kept a smaller **max frontier** (3 vs 11) in our runs, though note that in other domains BFS may require far more memory because it stores a whole layer of the tree; IDS keeps memory roughly linear in depth.
+- BFS’s explicit `visited` prevents duplicates. IDS used path-based duplicate avoidance (no global visited), trading extra work for optimality and low memory.
+**Takeaway:** In small, shallow state spaces like these jugs instances, BFS is generally faster. IDS is attractive when the solution depth is unknown and memory is tight.

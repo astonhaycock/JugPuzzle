@@ -1,7 +1,6 @@
-# Container capacities
-container_storage = [8, 5, 3]
 
-def pour(current_state, bottle_source, bottle_destination):
+
+def action(current_state, bottle_source, bottle_destination, container_storage):
     new_state = list(current_state)
     destination_container_space = container_storage[bottle_destination] - current_state[bottle_destination]
 
@@ -17,7 +16,7 @@ def pour(current_state, bottle_source, bottle_destination):
     
     return new_state
 
-def explore_neighbors(current_state):
+def transition_model(current_state, container_storage):
     next_states = []
 
     for source in range(3):
@@ -25,10 +24,15 @@ def explore_neighbors(current_state):
         for dest in range(3):
 
             if source != dest:
-                new_state = pour(current_state, source, dest)
+                new_state = action(current_state, source, dest, container_storage)
                 
                 if new_state != current_state:
-                    next_states.append(new_state)
+                    next_states.append([new_state, f"pour {source}->{dest}"])
 
-    print(current_state, " current state and this is the next states", next_states)
     return next_states
+
+
+def goal_test(state, goal_state):
+    return state == goal_state
+
+
